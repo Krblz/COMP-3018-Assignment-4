@@ -83,8 +83,8 @@ export const updateLoanService = (
         return undefined;
     }
 
-    if (name !== undefined) loan.applicant = applicant;
-    if (name !== undefined) loan.amount = amount;
+    if (applicant !== undefined) loan.applicant = applicant;
+    if (amount !== undefined) loan.amount = amount;
     if (status !== undefined) loan.status = status;
     
     return loan;
