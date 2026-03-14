@@ -7,20 +7,20 @@ import {
     deleteLoan
 } from "../controllers/loanController";
 import authenticate from "../middleware/authenticate";
-// import isAuthorized from "../middleware/authorize";
+import isAuthorized from "../middleware/authorize";
 
 const router: Router = express.Router();
 
 // router.get("/loans", getAllLoans);
 // router.get("/loans/:id", getLoan);
-router.post("/loans", createLoan);
-router.put("/loans/:id", updateLoan);
-router.delete("/loans/:id", deleteLoan);
+// router.post("/loans", createLoan);
+// router.put("/loans/:id", updateLoan);
+// router.delete("/loans/:id", deleteLoan);
 
-router.get("/loans", authenticate, getAllLoans);
-router.get("/loans/:id", authenticate, getLoan);
-// router.post("/loans", isAuthorized({ hasRole: ["admin", "lead"] }), createLoan);
-// router.put("/loans/:id", isAuthorized({ hasRole: ["admin", "lead"] }), updateLoan);
-// router.delete("/loans/:id", isAuthorized({ hasRole: ["admin"] }), deleteLoan);
+router.get("/loans", authenticate, isAuthorized({ hasRole: ["admin", "officer"] }), getAllLoans);
+router.get("/loans/:id", authenticate, isAuthorized({ hasRole: ["admin", "officer"] }), getLoan);
+router.post("/loans", authenticate, isAuthorized({ hasRole: ["admin", "manager"] }), createLoan);
+router.put("/loans/:id", authenticate, isAuthorized({ hasRole: ["admin", "manager"] }), updateLoan);
+router.delete("/loans/:id", authenticate, isAuthorized({ hasRole: ["admin"] }), deleteLoan);
 
 export default router;
