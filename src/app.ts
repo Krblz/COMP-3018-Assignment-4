@@ -5,7 +5,7 @@ import {
     consoleLogger,
 } from "./api/v1/middleware/logger";
 import errorHandler from "./api/v1/middleware/errorHandler";
-import loanRoutes from "./api/v1/routes/loanRoute";
+import loanRoutes from "./api/v1/routes/loanRoutes";
 
 // Initialize Express application
 const app: Express = express();
