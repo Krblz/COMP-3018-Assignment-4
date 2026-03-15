@@ -6,6 +6,8 @@ import {
 } from "./api/v1/middleware/logger";
 import errorHandler from "./api/v1/middleware/errorHandler";
 import loanRoutes from "./api/v1/routes/loanRoutes";
+import authRoutes from "./api/v1/routes/authRoutes";
+import adminRoutes from "./api/v1/routes/adminRoutes";
 
 // Initialize Express application
 const app: Express = express();
@@ -22,6 +24,8 @@ if (process.env.NODE_ENV === "production") {
 
 // Define a route
 app.use("/api/v1", loanRoutes);
+app.use("/api/v1", authRoutes);
+app.use("/api/v1", adminRoutes);
 
 app.use(errorHandler);
 
