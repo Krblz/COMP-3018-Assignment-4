@@ -60,10 +60,12 @@ export const createLoanService = (
     let id = loanList.length + 1;
     let createdAt = new Date().toISOString();
     
+    if (status == undefined || null ) status = "pending";
+
     const newLoan: Loans = {
         id: id,
-        amount: amount,
         applicant: applicant,
+        amount: amount,        
         status: status,
         createdAt: createdAt,
     }
