@@ -14,10 +14,15 @@ export const getAllLoans = (req: Request, res: Response) => {
     res.status(200).json({ message: "Get all Loans", data: loans });
 };
 
-export const getLoan = (req: Request, res: Response) => {
+export const getLoan = (req: Request, res: Response, next: NextFunction) => {
     const loan: number = Number(req.params.id);
     const result = getLoanService(loan);
-    res.status(201).send({ message: "Get specific Loans", data: result });
+
+    if (!result) {
+        return next(new ServiceError("Loan application not found", "LOAN_NOT_FOUND", HTTP_STATUS.NOT_FOUND));
+    }
+
+    res.status(HTTP_STATUS.OK).json({ message: result });
 };
 
 export const createLoan = (req: Request, res: Response) => {
