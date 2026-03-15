@@ -11,7 +11,11 @@ import { ServiceError } from "../errors/errors";
 
 export const getAllLoans = (req: Request, res: Response) => {
     const loans = getAllLoansService();
-    res.status(200).json({ message: "Get all Loans", data: loans });
+    res.status(HTTP_STATUS.OK).json({ 
+        message: "Loan applications retrieved", 
+        count: loans.length,
+        data: loans 
+    });
 };
 
 export const getLoan = (req: Request, res: Response, next: NextFunction) => {
