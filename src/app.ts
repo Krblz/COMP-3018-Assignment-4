@@ -22,6 +22,8 @@ if (process.env.NODE_ENV === "production") {
     app.use(consoleLogger);
 }
 
+app.use(express.json()); 
+
 // Define a route
 app.use("/api/v1", loanRoutes);
 app.use("/api/v1", authRoutes);

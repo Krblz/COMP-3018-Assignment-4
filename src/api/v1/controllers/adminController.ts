@@ -1,12 +1,14 @@
-import { Request, Response } from "express";
-import {auth} from "../../../config/firebaseConfig";
+import { Request, Response, NextFunction } from "express";
+import { auth } from "../../../config/firebaseConfig";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
-export const setUserClaims = async (req: Request, res: Response) => {
-    let userClaimsToset = req.body
-    
-    await auth.setCustomUserClaims(userClaimsToset.uid, userClaimsToset.claims)
+export const setUserClaims = async (req: Request, res: Response, next: NextFunction) => {
+    const userClaimsToset = req.body
 
-    res.status(HTTP_STATUS.OK);
-    return
+    try {
+        await auth.setCustomUserClaims(userClaimsToset.uid, userClaimsToset.claims);
+        res.status(HTTP_STATUS.OK).json({ message: "Claims set successfully" });
+    } catch (error) {
+        next(error);
+    }
 };
