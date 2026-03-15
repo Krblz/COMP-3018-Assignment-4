@@ -29,10 +29,7 @@ export const createLoan = (req: Request, res: Response) => {
     if (!newAmount) {
         return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required: amount" });
     }
-    if (!status) {
-        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required: status" });
-    }
-
+    
     const result = createLoanService(applicant, newAmount, status)
     res.status(HTTP_STATUS.CREATED).json({ message: result });
 };
