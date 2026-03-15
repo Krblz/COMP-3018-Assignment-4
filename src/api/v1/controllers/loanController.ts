@@ -37,12 +37,13 @@ export const createLoan = (req: Request, res: Response) => {
 export const updateLoan = (req: Request, res: Response) => {
     const id = Number(req.params.id);
     const { applicant, amount, status } = req.body;
-    const newAmount = Number(amount);
+    const newAmount = amount !== undefined ? Number(amount) : undefined;
 
     const result = updateLoanService(id, applicant, newAmount, status);
 
     if (result === undefined) {
         res.status(HTTP_STATUS.NOT_FOUND).json({ error: `Loan not found` });
+        return;
     }
 
     res.status(HTTP_STATUS.OK).json({ message: result });

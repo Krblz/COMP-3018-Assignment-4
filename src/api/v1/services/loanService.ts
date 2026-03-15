@@ -76,8 +76,8 @@ export const createLoanService = (
 export const updateLoanService = (
         id: number,
         applicant: string,
-        amount: number,
-        status: string
+        amount?: number,
+        status?: string
     ): Loans | undefined => {
     let loan = loanList.find(x => x.id === id);
 
