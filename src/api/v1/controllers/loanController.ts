@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import { Request, Response, NextFunction } from "express";
 import { 
     getAllLoansService, 
     getLoanService, 
@@ -7,6 +7,7 @@ import {
     deleteLoanService 
 } from "../services/loanService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
+import { ServiceError } from "../errors/errors";
 
 export const getAllLoans = (req: Request, res: Response) => {
     const loans = getAllLoansService();
@@ -49,19 +50,19 @@ export const updateLoan = (req: Request, res: Response) => {
     res.status(HTTP_STATUS.OK).json({ message: result });
 };
 
-export const deleteLoan = (req: Request, res: Response) => {
-    let id = Number(req.params.id);
+export const deleteLoan = (req: Request, res: Response, next: NextFunction) => {
+    const id = Number(req.params.id);
 
     if (!isValidId(id)) {
-        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Id must be numerical" });
+        return next(new ServiceError("Id must be numerical", "INVALID_ID", HTTP_STATUS.BAD_REQUEST));
     }
 
-    let result = deleteLoanService(id);
+    const result = deleteLoanService(id);
+
     if (result) {
-        res.status(HTTP_STATUS.OK).json({ message: "Loan deleted" });
-    }
-    else {
-        res.status(HTTP_STATUS.NOT_FOUND).json({ message: "Loan not found" });
+        res.status(HTTP_STATUS.OK).json({ success: true, message: "Loan deleted" });
+    } else {
+        next(new ServiceError("Loan application not found", "LOAN_NOT_FOUND", HTTP_STATUS.NOT_FOUND));
     }
 };
 
