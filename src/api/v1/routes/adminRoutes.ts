@@ -1,5 +1,5 @@
 import express from "express";
-import { setCustomClaims } from "../controllers/adminController";
+import { setUserClaims } from "../controllers/adminController";
 import authenticate from "../middleware/authenticate";
 import isAuthorized from "../middleware/authorize";
 
@@ -10,7 +10,7 @@ router.post(
     "/setCustomClaims",
     authenticate,
     isAuthorized({ hasRole: ["admin"] }),
-    setCustomClaims
+    setUserClaims
 );
 
 export default router;

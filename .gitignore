@@ -1,6 +1,7 @@
 node_modules/
 dist/
 serviceKey.json
+firebaseAPIkey.ts
 # Logs
 logs/
 *.log
